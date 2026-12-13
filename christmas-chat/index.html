@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크리스마스 채팅 테마</title>
+<meta name="claude:search" content="크리스마스 분위기의 채팅 화면 테마 샘플입니다. 눈이 내려 말풍선과 입력창 위에 쌓이고, 대화창을 스크롤하면 쌓인 눈이 털려 떨어집니다. 짙은 전나무색 배경에 빨간 벨벳 입력창을 쓴 심플한 겨울 테마이며, 메시지를 직접 입력해 볼 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c211a;--ink:#f3ede2;--muted:#a9bcb2;--cream:#f2e9da;--red:#8e1022;--gold:#d9b25f;--pad:max(16px,calc(50% - 380px))}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;height:100dvh;background:radial-gradient(120% 70% at 50% -10%,#1d4a3a 0%,var(--bg) 62%),var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px var(--pad) 12px;border-bottom:1px solid #ffffff12}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:14px;background:#123428;border:1px solid #23533f}
+.chip svg{width:22px;height:24px;flex:none}
+h1{margin:0;font:700 20px/1.1 "Gowun Batang",serif}
+.note{font-size:13px;color:var(--muted)}
+main{flex:1;overflow-y:auto;padding:34px var(--pad) 12px;scroll-behavior:smooth}
+.msg{max-width:84%;width:fit-content;margin:0 0 30px;padding:14px 18px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:#133a2d;border:1px solid #21523f}
+.me{margin-left:auto;background:var(--cream);color:#24201a}
+.who{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
+.me .who{color:#7b6e5c}
+footer{padding:14px var(--pad) 18px}
+#composer{position:relative;display:flex;align-items:flex-end;gap:10px;padding:12px 12px 12px 22px;border-radius:24px;background:radial-gradient(130% 170% at 25% -15%,#c41e35 0%,#870e21 42%,#4c0611 100%);box-shadow:inset 0 1px 0 #ffffff30,inset 0 -10px 22px #00000055,0 14px 34px #00000070}
+#composer::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,#ffffff07 0 2px,#0000000c 2px 4px);pointer-events:none}
+#composer:focus-within{box-shadow:inset 0 1px 0 #ffffff30,inset 0 -10px 22px #00000055,0 14px 34px #00000070,0 0 0 2px var(--gold)}
+textarea{position:relative;flex:1;resize:none;border:0;background:transparent;color:#fff4ef;font:inherit;font-size:16px;line-height:1.5;padding:9px 0;max-height:160px;outline:none}
+textarea::placeholder{color:#ffd9d3b0}
+button{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--red);display:grid;place-items:center;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button svg{width:20px;height:20px}
+.hint{margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<header>
+  <div class="chip snowy">
+    <svg viewBox="0 0 22 24" aria-hidden="true"><path d="M11 3 4 12h4l-5 6h16l-5-6h4z" fill="#3d9a6b"/><rect x="9.5" y="18" width="3" height="4" fill="#8a5a3b"/><circle cx="11" cy="3" r="2.2" fill="#d9b25f"/></svg>
+    <h1>크리스마스 채팅</h1>
+  </div>
+  <span class="note">겨울 테마 샘플</span>
+</header>
+
+<main id="chat" aria-live="polite"></main>
+
+<footer>
+  <form id="composer" class="snowy">
+    <textarea id="ta" rows="1" placeholder="메시지를 입력하세요…" aria-label="메시지"></textarea>
+    <button type="submit" aria-label="보내기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </form>
+  <p class="hint">샘플 대화 · Enter로 보내기 · 대화창을 스크롤하면 쌓인 눈이 털려요</p>
+</footer>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<script>
+{
+const seed=[
+  ['bot','안녕하세요! 크리스마스 테마 샘플이에요.\n눈이 말풍선과 입력창 위에 조금씩 쌓여요.'],
+  ['me','대화창을 스크롤하면 어떻게 돼?'],
+  ['bot','말풍선 위에 쌓인 눈이 툭 털리면서 아래로 떨어져요. 위아래로 한번 스크롤해 보세요.'],
+  ['me','입력창 색은?'],
+  ['bot','빨간 벨벳 느낌이에요. 깊은 와인빛 위쪽에만 은은한 광택을 넣었어요.'],
+  ['me','메시지를 보내면?'],
+  ['bot','보내는 순간 입력창 위 눈도 털리고, 대화가 위로 밀리면서 말풍선의 눈도 같이 떨어져요.'],
+  ['me','눈은 다시 쌓여?'],
+  ['bot','네, 가만히 두면 천천히 다시 소복하게 쌓여요.']
+];
+const replies=['메리 크리스마스! 따뜻한 연말 보내세요.','눈이 다시 쌓이기 시작했어요. 잠시 그대로 두고 보세요.','스크롤하면 또 털어낼 수 있어요.','올해도 수고 많으셨어요.'];
+
+const cv=document.getElementById('snow'),ctx=cv.getContext('2d');
+const chat=document.getElementById('chat'),form=document.getElementById('composer'),ta=document.getElementById('ta');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=4,MAX=15,surf=new Map();
+let W=0,H=0,k=0;
+
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+function cols(s,w){const n=Math.ceil(w/S)+1;if(!s.c||s.w!==w){s.c=new Float32Array(n);s.w=w}return s.c}
+function cap(c,j){return Math.min(MAX,3+Math.min(j,c.length-1-j)*S*.45)}
+function add(el,inChat){surf.set(el,{inChat,c:null,w:0,r:null})}
+function prefill(s,r){const c=cols(s,r.width),ph=Math.random()*6;for(let j=0;j<c.length;j++)c[j]=Math.min(cap(c,j),5+Math.sin(j*.35+ph)*2+Math.random()*1.5)}
+
+function msg(who,text){
+  const el=document.createElement('div');el.className='msg '+who;
+  const w=document.createElement('span');w.className='who';w.textContent=who==='me'?'나':'산타 도우미';
+  el.append(w,document.createTextNode(text));chat.append(el);add(el,true);return el;
+}
+
+const flakes=[],bits=[];
+function mk(f,top){f.x=Math.random()*W;f.y=top?-10-Math.random()*60:Math.random()*H;f.r=.8+Math.random()*2.6;f.v=.3+f.r*.3+Math.random()*.3;f.p=Math.random()*6.3;f.a=.45+Math.random()*.55;return f}
+
+function land(s,i,a){const c=s.c;for(let d=-3;d<=3;d++){const j=i+d;if(j<0||j>=c.length)continue;c[j]=Math.min(cap(c,j),c[j]+a*.5*(1-Math.abs(d)/4))}}
+function shake(s){const c=s.c,r=s.r;if(!c||!r)return;for(let j=0;j<c.length;j++){const h=c[j];if(h>1&&!still&&Math.random()<.55&&bits.length<700)bits.push({x:r.left+j*S,y:r.top-Math.random()*h,vx:(Math.random()-.5)*1.8,vy:-Math.random()*1.6,r:.8+Math.random()*1.8,l:1});c[j]=0}}
+
+function pile(s,r){
+  const c=s.c;if(!c||!c.some(v=>v>.4))return;
+  ctx.beginPath();ctx.moveTo(r.left,r.top+2);
+  let px=r.left,py=r.top-c[0];ctx.lineTo(px,py);
+  for(let j=1;j<c.length;j++){const x=Math.min(r.right,r.left+j*S),y=r.top-c[j];ctx.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2);px=x;py=y}
+  ctx.lineTo(r.right,r.top+2);ctx.closePath();ctx.fill();
+}
+
+function frame(t){
+  ctx.clearRect(0,0,W,H);
+  const cr=chat.getBoundingClientRect(),list=[];
+  for(const [el,s] of surf){
+    if(!el.isConnected){surf.delete(el);continue}
+    const r=el.getBoundingClientRect();cols(s,r.width);s.r=r;
+    list.push([s,r,!s.inChat||(r.top>cr.top+4&&r.top<cr.bottom)]);
+  }
+  const wind=Math.sin(t/5000)*.35;
+  for(const f of flakes){
+    const py=f.y;f.p+=.012+f.r*.004;f.y+=f.v;f.x+=Math.sin(f.p)*.45+wind;
+    if(f.r>1.5)for(const [s,r,vis] of list){
+      if(!vis||f.x<r.left+2||f.x>r.right-2)continue;
+      const i=Math.round((f.x-r.left)/S),top=r.top-s.c[i];
+      if(py<=top&&f.y>=top){land(s,i,f.r);mk(f,true);break}
+    }
+    if(f.y>H+10||f.x<-20||f.x>W+20)mk(f,true);
+  }
+  ctx.fillStyle='#fbfdff';ctx.shadowColor='#00000040';ctx.shadowBlur=4;ctx.shadowOffsetY=1;
+  for(const [s,r] of list){
+    if(s.inChat){ctx.save();ctx.beginPath();ctx.rect(cr.left,cr.top,cr.width,cr.height);ctx.clip();pile(s,r);ctx.restore()}
+    else pile(s,r);
+  }
+  ctx.shadowColor='transparent';
+  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.vy+=.14;b.x+=b.vx;b.y+=b.vy;b.l-=.014;
+    if(b.l<=0||b.y>H){bits.splice(i,1);continue}
+    ctx.globalAlpha=b.l;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill()}
+  for(const f of flakes){ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}
+  ctx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+
+function fit(){ta.style.height='auto';ta.style.height=Math.min(160,ta.scrollHeight)+'px'}
+function send(){
+  const v=ta.value.trim();if(!v)return;
+  ta.value='';fit();shake(surf.get(form));
+  msg('me',v);chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{msg('bot',replies[k++%replies.length]);chat.scrollTop=chat.scrollHeight},700);
+}
+
+size();
+for(const [w,t] of seed)msg(w,t);
+document.querySelectorAll('.snowy').forEach(el=>add(el,false));
+for(const [el,s] of surf)prefill(s,el.getBoundingClientRect());
+if(!still)for(let i=0,n=Math.round(Math.min(220,W/5));i<n;i++)flakes.push(mk({},false));
+
+addEventListener('resize',size);
+chat.addEventListener('scroll',()=>{for(const s of surf.values())if(s.inChat)shake(s)},{passive:true});
+form.addEventListener('submit',e=>{e.preventDefault();send()});
+ta.addEventListener('input',fit);
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
