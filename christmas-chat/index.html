@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>크리스마스 채팅 테마</title>
-<meta name="claude:search" content="크리스마스 분위기의 채팅 화면 테마 샘플입니다. 눈이 내려 말풍선과 입력창 위에 쌓이고, 대화창을 스크롤하면 쌓인 눈이 털려 떨어집니다. 짙은 전나무색 배경에 빨간 벨벳 입력창을 쓴 심플한 겨울 테마이며, 메시지를 직접 입력해 볼 수 있습니다.">
+<meta name="claude:search" content="크리스마스 분위기의 채팅 화면 테마 샘플입니다. 눈이 내려 말풍선과 입력창 위에 쌓이고, 입력창 위로 루돌프 썰매를 탄 산타가 달리며 트리와 굴뚝 연기 나는 작은 집이 놓여 있고, 대화창을 스크롤하면 쌓인 눈이 털려 떨어집니다. 짙은 전나무색 배경에 빨간 벨벳 입력창을 쓴 심플한 겨울 테마이며, 메시지를 직접 입력해 볼 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,27 @@ main{flex:1;overflow-y:auto;padding:34px var(--pad) 12px;scroll-behavior:smooth}
 .me{margin-left:auto;background:var(--cream);color:#24201a}
 .who{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
 .me .who{color:#7b6e5c}
-footer{padding:14px var(--pad) 18px}
+footer{position:relative;padding:84px var(--pad) 18px}
+.scene{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(100% - 84px);height:96px;overflow:hidden;pointer-events:none;z-index:6}
+.scene>*{position:absolute;bottom:2px}
+.tree{width:34px}.tree.s{width:24px}.tree.l{width:44px}
+.house{width:78px}
+.win{animation:glow 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #ffcf5a)}
+.win+.win{animation-delay:-1.4s}
+@keyframes glow{0%{opacity:.75}60%{opacity:1}100%{opacity:.88}}
+.smoke{position:absolute;left:58px;top:16px;width:0;height:0}
+.smoke i{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#d9e2de;opacity:0;animation:puff 3.6s ease-out infinite}
+.smoke i:nth-child(2){animation-delay:1.2s}.smoke i:nth-child(3){animation-delay:2.4s}
+@keyframes puff{0%{transform:translate(0,0) scale(.6);opacity:.7}100%{transform:translate(10px,-34px) scale(2.4);opacity:0}}
+.sleigh{bottom:6px;width:180px;animation:ride 16s linear infinite;z-index:2}
+.sleigh svg{display:block;animation:bob .32s ease-in-out infinite alternate}
+@keyframes ride{0%{left:-190px}82%{left:100%}100%{left:100%}}
+@keyframes bob{to{transform:translateY(-3px)}}
+.leg{transform-box:fill-box;transform-origin:top center;animation:gallop .32s ease-in-out infinite alternate}
+.leg.b{animation-direction:alternate-reverse}
+@keyframes gallop{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.nose{filter:drop-shadow(0 0 4px #ff3b3b)}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.sleigh{left:18%}.smoke i{opacity:.4}}
 #composer{position:relative;display:flex;align-items:flex-end;gap:10px;padding:12px 12px 12px 22px;border-radius:24px;background:radial-gradient(130% 170% at 25% -15%,#c41e35 0%,#870e21 42%,#4c0611 100%);box-shadow:inset 0 1px 0 #ffffff30,inset 0 -10px 22px #00000055,0 14px 34px #00000070}
 #composer::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,#ffffff07 0 2px,#0000000c 2px 4px);pointer-events:none}
 #composer:focus-within{box-shadow:inset 0 1px 0 #ffffff30,inset 0 -10px 22px #00000055,0 14px 34px #00000070,0 0 0 2px var(--gold)}
@@ -49,6 +69,37 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <main id="chat" aria-live="polite"></main>
 
 <footer>
+  <div class="scene" aria-hidden="true"><svg class="tree l" style="left:2%" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 3 9 18h6L5 31h8L1 45h38L27 31h8L25 18h6z" fill="#2f7d55"/><path d="M13 18h14M9 31h22" stroke="#24654a" stroke-width="1.5"/><rect x="17" y="45" width="6" height="10" fill="#7a4e33"/><circle cx="20" cy="4" r="2.8" fill="#e9c46a"/><circle cx="15" cy="24" r="1.8" fill="#e04a4a"/><circle cx="25" cy="27" r="1.8" fill="#e9c46a"/><circle cx="12" cy="39" r="1.8" fill="#e9c46a"/><circle cx="27" cy="40" r="1.8" fill="#e04a4a"/><circle cx="20" cy="34" r="1.6" fill="#f2e9da"/></svg><svg class="tree s" style="left:11%" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 3 9 18h6L5 31h8L1 45h38L27 31h8L25 18h6z" fill="#2f7d55"/><path d="M13 18h14M9 31h22" stroke="#24654a" stroke-width="1.5"/><rect x="17" y="45" width="6" height="10" fill="#7a4e33"/><circle cx="20" cy="4" r="2.8" fill="#e9c46a"/><circle cx="15" cy="24" r="1.8" fill="#e04a4a"/><circle cx="25" cy="27" r="1.8" fill="#e9c46a"/><circle cx="12" cy="39" r="1.8" fill="#e9c46a"/><circle cx="27" cy="40" r="1.8" fill="#e04a4a"/><circle cx="20" cy="34" r="1.6" fill="#f2e9da"/></svg><svg class="tree " style="left:34%" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 3 9 18h6L5 31h8L1 45h38L27 31h8L25 18h6z" fill="#2f7d55"/><path d="M13 18h14M9 31h22" stroke="#24654a" stroke-width="1.5"/><rect x="17" y="45" width="6" height="10" fill="#7a4e33"/><circle cx="20" cy="4" r="2.8" fill="#e9c46a"/><circle cx="15" cy="24" r="1.8" fill="#e04a4a"/><circle cx="25" cy="27" r="1.8" fill="#e9c46a"/><circle cx="12" cy="39" r="1.8" fill="#e9c46a"/><circle cx="27" cy="40" r="1.8" fill="#e04a4a"/><circle cx="20" cy="34" r="1.6" fill="#f2e9da"/></svg><div class="house" style="left:56%"><svg viewBox="0 0 80 64" aria-hidden="true">
+<rect x="52" y="8" width="9" height="18" fill="#7b3a2c"/><rect x="50" y="6" width="13" height="4" rx="1.5" fill="#f4f7f8"/>
+<rect x="10" y="28" width="60" height="35" fill="#8b5a3c"/>
+<path d="M3 31 40 6l37 25" fill="#5b2a22"/><path d="M3 31 40 6l37 25" fill="none" stroke="#f4f7f8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect class="win" x="17" y="36" width="14" height="12" rx="1" fill="#ffd36b"/><rect class="win" x="49" y="36" width="14" height="12" rx="1" fill="#ffd36b"/>
+<path d="M24 36v12M17 42h14M56 36v12M49 42h14" stroke="#8b5a3c" stroke-width="1.4"/>
+<rect x="35" y="45" width="10" height="18" rx="1" fill="#4a2a1e"/><circle cx="43" cy="55" r="1" fill="#e9c46a"/>
+</svg><span class="smoke"><i></i><i></i><i></i></span></div><svg class="tree s" style="left:80%" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 3 9 18h6L5 31h8L1 45h38L27 31h8L25 18h6z" fill="#2f7d55"/><path d="M13 18h14M9 31h22" stroke="#24654a" stroke-width="1.5"/><rect x="17" y="45" width="6" height="10" fill="#7a4e33"/><circle cx="20" cy="4" r="2.8" fill="#e9c46a"/><circle cx="15" cy="24" r="1.8" fill="#e04a4a"/><circle cx="25" cy="27" r="1.8" fill="#e9c46a"/><circle cx="12" cy="39" r="1.8" fill="#e9c46a"/><circle cx="27" cy="40" r="1.8" fill="#e04a4a"/><circle cx="20" cy="34" r="1.6" fill="#f2e9da"/></svg><svg class="tree l" style="left:90%" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 3 9 18h6L5 31h8L1 45h38L27 31h8L25 18h6z" fill="#2f7d55"/><path d="M13 18h14M9 31h22" stroke="#24654a" stroke-width="1.5"/><rect x="17" y="45" width="6" height="10" fill="#7a4e33"/><circle cx="20" cy="4" r="2.8" fill="#e9c46a"/><circle cx="15" cy="24" r="1.8" fill="#e04a4a"/><circle cx="25" cy="27" r="1.8" fill="#e9c46a"/><circle cx="12" cy="39" r="1.8" fill="#e9c46a"/><circle cx="27" cy="40" r="1.8" fill="#e04a4a"/><circle cx="20" cy="34" r="1.6" fill="#f2e9da"/></svg><div class="sleigh"><svg viewBox="0 0 180 56" aria-hidden="true">
+<path d="M62 30 C80 26 92 26 104 32M62 30 C100 24 122 24 146 32" fill="none" stroke="#d9b25f" stroke-width="1.4"/>
+<g fill="#8a5a3a" stroke="#8a5a3a" stroke-linecap="round">
+<line class="leg b" x1="97" y1="34" x2="95" y2="48" stroke-width="2.6"/><line class="leg" x1="102" y1="34" x2="103" y2="48" stroke-width="2.6"/>
+<line class="leg" x1="112" y1="34" x2="110" y2="48" stroke-width="2.6"/><line class="leg b" x1="116" y1="34" x2="118" y2="48" stroke-width="2.6"/>
+<ellipse cx="106" cy="30" rx="14" ry="7" stroke="none"/><path d="M114 28 121 17 126 19 120 31z" stroke="none"/>
+<ellipse cx="127" cy="18" rx="6.5" ry="4.2" stroke="none"/><path d="M92 27l-4-3" stroke-width="2"/>
+<path d="M124 15 121 7M122 10l-4-1M127 14l2-7M128 10l4-1" fill="none" stroke="#d9b98a" stroke-width="1.6"/>
+<circle cx="128" cy="16.5" r="1" fill="#1d120c" stroke="none"/><circle cx="132" cy="19" r="1.6" fill="#3a2418"/></g><g fill="#8a5a3a" stroke="#8a5a3a" stroke-linecap="round">
+<line class="leg b" x1="139" y1="34" x2="137" y2="48" stroke-width="2.6"/><line class="leg" x1="144" y1="34" x2="145" y2="48" stroke-width="2.6"/>
+<line class="leg" x1="154" y1="34" x2="152" y2="48" stroke-width="2.6"/><line class="leg b" x1="158" y1="34" x2="160" y2="48" stroke-width="2.6"/>
+<ellipse cx="148" cy="30" rx="14" ry="7" stroke="none"/><path d="M156 28 163 17 168 19 162 31z" stroke="none"/>
+<ellipse cx="169" cy="18" rx="6.5" ry="4.2" stroke="none"/><path d="M134 27l-4-3" stroke-width="2"/>
+<path d="M166 15 163 7M164 10l-4-1M169 14l2-7M170 10l4-1" fill="none" stroke="#d9b98a" stroke-width="1.6"/>
+<circle cx="170" cy="16.5" r="1" fill="#1d120c" stroke="none"/><circle class="nose" cx="174" cy="19" r="2.6" fill="#ff2b2b"/></g>
+<rect x="9" y="8" width="13" height="12" rx="1" fill="#e9c46a"/><path d="M15.5 8v12M9 14h13" stroke="#b3122a" stroke-width="2"/>
+<rect x="20" y="4" width="12" height="16" rx="1" fill="#3d9a6b"/><path d="M26 4v16M20 12h12" stroke="#f2e9da" stroke-width="2"/>
+<ellipse cx="22" cy="22" rx="14" ry="9" fill="#7a4e33"/>
+<circle cx="47" cy="26" r="9" fill="#c8102e"/><circle cx="48" cy="13" r="5" fill="#f2c9a0"/>
+<path d="M43 14q5 10 10 0q-2 5-5 5t-5-5z" fill="#fff"/><path d="M43 11 50 1 54 11z" fill="#c8102e"/><circle cx="50" cy="1.5" r="2" fill="#fff"/><path d="M42.5 11h11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M54 24 62 30" stroke="#c8102e" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M6 30h56q8 0 8 9v4H14q-8 0-8-8z" fill="#b3122a"/><path d="M6 32h63" stroke="#d9b25f" stroke-width="1.6"/>
+<path d="M4 49h62q8 0 8-7" fill="none" stroke="#d9b25f" stroke-width="2.4" stroke-linecap="round"/><path d="M18 43v6M54 43v6" stroke="#d9b25f" stroke-width="2"/>
+</svg></div></div>
   <form id="composer" class="snowy">
     <textarea id="ta" rows="1" placeholder="메시지를 입력하세요…" aria-label="메시지"></textarea>
     <button type="submit" aria-label="보내기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
